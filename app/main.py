@@ -1,3 +1,5 @@
+from app.api.agent_routes import router as agent_router
+from app.api.test_route import router as test_router
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
@@ -39,6 +41,9 @@ app.add_middleware(
 
 # Include routes
 # app.include_router(api_router, prefix="/api")
+app.include_router(test_router)
+app.include_router(agent_router)
+
 
 @app.get("/")
 async def root():
